@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFD600">
+  <meta name="description" content="RINK — единое пространство спортивной команды: тренировки, календарь, новости и состав.">
+  <title>RINK — команда в одном месте</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#171B24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4v9.2a5.8 5.8 0 0 0 11.6 0V4"></path><path d="M3.5 4h14.8"></path><path d="m15.5 18.5 3.8 1.7"></path>
+        </svg>
+      </div>
+      <div><div class="brand-name">RINK</div><div class="brand-sub">TEAM SPACE</div></div>
+    </div>
+
+    <div class="team-switch" aria-label="Команда">
+      <div class="team-badge"><span>СВ</span></div>
+      <div class="team-info"><div class="team-name">Северные волки</div><div class="team-meta">Хоккей · основной состав</div></div>
+      <span class="team-chevron">⌄</span>
+    </div>
+
+    <div class="nav-caption">КОМАНДА</div>
+    <nav aria-label="Основная навигация" class="nav" id="mainNav">
+      <button class="nav-item active" data-view="feed"><span class="nav-icon" data-icon="feed"></span><span>Лента команды</span></button>
+      <button class="nav-item" data-view="calendar"><span class="nav-icon" data-icon="calendar"></span><span>Календарь</span></button>
+      <button class="nav-item" data-view="workouts"><span class="nav-icon" data-icon="training"></span><span>Тренировки</span></button>
+      <button class="nav-item" data-view="bookings"><span class="nav-icon" data-icon="check"></span><span>Мои записи</span></button>
+      <button class="nav-item" data-view="news"><span class="nav-icon" data-icon="news"></span><span>Новости</span></button>
+      <button class="nav-item" data-view="announcements"><span class="nav-icon" data-icon="bell"></span><span>Объявления</span></button>
+      <button class="nav-item" data-view="roster"><span class="nav-icon" data-icon="users"></span><span>Состав команды</span></button>
+      <button class="nav-item" data-view="profile"><span class="nav-icon" data-icon="user"></span><span>Личный профиль</span></button>
+    </nav>
+
+    <div class="admin-nav-group" id="adminNavGroup" hidden>
+      <div class="nav-caption">УПРАВЛЕНИЕ</div>
+      <nav class="nav" aria-label="Административная навигация">
+        <button class="nav-item" data-view="admin"><span class="nav-icon" data-icon="settings"></span><span>Панель администратора</span></button>
+      </nav>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note">
+      <div class="sidebar-note-top"><span class="online-dot"></span>Команда на связи</div>
+      <p>Все новости, тренировки и планы — в одном месте.</p>
+      <button class="text-button" id="copyInvite">Скопировать адрес сайта ↗</button>
+    </div>
+    <div class="profile-mini">
+      <div class="avatar avatar-blue" id="sidebarAvatar">Г</div>
+      <div class="profile-names"><div class="profile-name" id="sidebarUserName">Гость</div><div class="profile-role" id="sidebarUserRole">Не авторизован</div></div>
+      <button class="icon-button" id="sidebarAuthButton" aria-label="Войти или выйти" title="Войти"><span data-icon="login"></span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topline">
+      <div class="breadcrumb"><span>Северные волки</span><span class="crumb-dot"></span><strong id="breadcrumbCurrent">Лента команды</strong></div>
+      <div class="top-actions">
+        <div class="season-pill"><span data-icon="star"></span>СЕЗОН 2026 / 27</div>
+        <button class="help-button" id="topAuthButton">Войти / Регистрация</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="main-column" id="mainColumn" aria-live="polite"></section>
+      <aside class="right-column" id="rightColumn" aria-label="Ближайшие события команды"></aside>
+    </div>
+  </main>
+
+  <nav aria-label="Мобильная навигация" class="mobile-nav">
+    <button class="active" data-view="feed"><span data-icon="feed"></span>Лента</button>
+    <button data-view="calendar"><span data-icon="calendar"></span>Календарь</button>
+    <button data-view="workouts"><span data-icon="training"></span>Тренировки</button>
+    <button data-view="roster"><span data-icon="users"></span>Состав</button>
+    <button data-view="more"><span data-icon="more"></span>Ещё</button>
+  </nav>
+</div>
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="authModalTitle">Вход в RINK</h2><p class="modal-intro" id="authModalIntro">Используйте учётную запись участника команды.</p></div>
+      <button class="close-modal" data-close="authModal" aria-label="Закрыть"><span data-icon="close"></span></button>
+    </div>
+    <div class="modal-tabs"><button class="modal-tab active" data-auth-mode="login">Вход</button><button class="modal-tab" data-auth-mode="register">Регистрация</button></div>
+    <form id="authForm">
+      <div id="authNameField" hidden><label class="field-label" for="authFullName">Имя и фамилия</label><input class="field-input" id="authFullName" name="full_name" maxlength="120" autocomplete="name"></div>
+      <label class="field-label" for="authEmail">Электронная почта</label><input class="field-input" id="authEmail" name="email" type="email" maxlength="180" autocomplete="email" required>
+      <label class="field-label" for="authPassword">Пароль</label><input class="field-input" id="authPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+      <div class="modal-actions"><button class="secondary-button" type="button" data-close="authModal">Отмена</button><button class="modal-primary" type="submit" id="authSubmit">Войти</button></div>
+    </form>
+    <p class="auth-hint">Для регистрации укажите имя, электронную почту и пароль не короче 8 символов.</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="modal editor-modal">
+    <div class="modal-head"><div><h2 id="editorTitle">Новая запись</h2><p class="modal-intro" id="editorIntro">Заполните поля и сохраните изменения.</p></div><button class="close-modal" data-close="editorModal" aria-label="Закрыть"><span data-icon="close"></span></button></div>
+    <form id="editorForm"><div id="editorFields" class="editor-fields"></div><div class="modal-actions"><button class="secondary-button" type="button" data-close="editorModal">Отмена</button><button class="modal-primary" type="submit">Сохранить</button></div></form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal"><div class="modal-head"><div><h2 id="infoTitle">Информация</h2><p class="modal-intro" id="infoIntro"></p></div><button class="close-modal" data-close="infoModal" aria-label="Закрыть"><span data-icon="close"></span></button></div><div id="infoContent"></div><div class="modal-actions"><button class="modal-primary" type="button" data-close="infoModal">Понятно</button></div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span data-icon="check"></span><span id="toastText">Готово</span></div>
+</body>
+</html>
